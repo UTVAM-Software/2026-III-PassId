@@ -1,3 +1,4 @@
+from django.core.management.color import no_style
 from django.db import migrations
 
 PERMISOS = [
@@ -141,6 +142,14 @@ def aplicar_migracion(apps, schema_editor):
             perfil_id=ptp["perfil_id"],
             permiso_id=ptp["permiso_id"],
         )
+
+    sequence_sql = schema_editor.connection.ops.sequence_reset_sql(
+        no_style(), [Permiso, Perfil]
+    )
+    if sequence_sql:
+        with schema_editor.connection.cursor() as cursor:
+            for sql in sequence_sql:
+                cursor.execute(sql)
 
 
 def revertir_migracion(apps, schema_editor):

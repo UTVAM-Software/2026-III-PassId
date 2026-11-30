@@ -4,3 +4,5 @@ __pycache__/
 db.sqlite3
 .env
 .vscode/settings.json
+staticfiles/
+staticfiles_build/
